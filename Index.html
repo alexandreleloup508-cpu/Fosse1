@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body { background:#111; color:white; text-align:center; font-family:Arial; }
+button { width:90%; height:90px; font-size:22px; margin:10px; border-radius:15px; border:none; }
+</style>
+</head>
+
+<body>
+
+<h2>Commandes</h2>
+
+<button onclick="speak('Avancer à gauche')">↖️ Gauche</button>
+<button onclick="speak('Avancer à droite')">↗️ Droite</button>
+<button onclick="speak('Freiner')">🛑 Freiner</button>
+<button onclick="speak('Reculer')">⬇️ Reculer</button>
+
+<script>
+function speak(text){
+  speechSynthesis.cancel();
+  let msg = new SpeechSynthesisUtterance(text);
+  msg.lang = "fr-FR";
+  speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
